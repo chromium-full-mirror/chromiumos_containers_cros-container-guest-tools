@@ -147,6 +147,35 @@ def create_fs_image(img_path, src_path, label=None):
     )
 
 
+def extract_credits(rootfs_dir, output_dir):
+    """Copy or decompress about_os_credits.html into output_dir."""
+    # This is DLC, so we're not as concerned about size. Leave the credits file
+    # uncompressed for easier handling.
+    credits_path = (
+        rootfs_dir / "opt/google/chrome/resources/about_os_credits.html"
+    )
+    credits_out_path = output_dir / "about_os_credits.html"
+    credits_gz_path = credits_path.with_suffix(".html.gz")
+    credits_br_path = credits_path.with_suffix(".html.br")
+    if credits_path.exists():
+        shutil.copy(credits_path, credits_out_path)
+    elif credits_gz_path.exists():
+        with gzip.open(credits_gz_path, "rb") as decompressed:
+            with credits_out_path.open("wb") as out:
+                shutil.copyfileobj(decompressed, out)
+    elif credits_br_path.exists():
+        with credits_out_path.open("wb") as out:
+            subprocess.run(
+                ["brotli", "-dc", "--", credits_br_path],
+                stdout=out,
+                check=True,
+            )
+    else:
+        raise FileNotFoundError(
+            f"Credits file not found: {credits_path} (.gz/.br)"
+        )
+
+
 def repack_rootfs(output_dir, disk_path):
     with tempfile.TemporaryDirectory() as tempdir_path:
         tempdir = Path(tempdir_path)
@@ -216,20 +245,7 @@ def repack_rootfs(output_dir, disk_path):
 
         # Copy lsb-release and credits into place.
         shutil.copy(str(rootfs_dir / "etc" / "lsb-release"), str(output_dir))
-        credits_path = (
-            rootfs_dir / "opt/google/chrome/resources/about_os_credits.html"
-        )
-        credits_out_path = output_dir / "about_os_credits.html"
-        try:
-            shutil.copy(str(credits_path), str(output_dir))
-        except FileNotFoundError:
-            # This is DLC, so we're not as concerned about size. Leave the credits
-            # file uncompressed for easier handling.
-            with gzip.open(
-                credits_path.with_suffix(".html.gz"), "rb"
-            ) as decompressed:
-                with credits_out_path.open("wb") as out:
-                    shutil.copyfileobj(decompressed, out)
+        extract_credits(rootfs_dir, output_dir)
 
         dedupe_hardlinks(rootfs_dir)
 
