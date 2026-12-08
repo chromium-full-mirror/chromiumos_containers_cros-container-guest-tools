@@ -23,19 +23,13 @@ main() {
     # job name to determine what this shard is supposed to build.
     local shard_target=$(get_shard_target)
     echo "shard target=${shard_target}"
-    if [[ "${shard_target}" == "guest_tools_mesa" ]]; then
-      # To preserve historic behaviour, we retain this target. It will be
-      # invoked by the normal (non-sharded) build job.
-      build_guest_tools
-      build_mesa
-    elif [[ "${shard_target}" == "guest_tools" ]]; then
+    if [[ "${shard_target}" == "guest_tools" ]]; then
       build_guest_tools
     elif [[ "${shard_target}" =~ ^cros_im.* ]]; then
       build_cros_im_shard $(echo ${shard_target} | sed 's/^cros_im_//')
     else
-      # We convert the shard_target ("distro_arch_pkg1_pkg2...") into arguments
-      # for building the shard.
-      build_mesa_shard $(echo ${shard_target} | tr '_' ' ')
+      echo "Unknown shard target: ${shard_target}" >&2
+      exit 1
     fi
 }
 

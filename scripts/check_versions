@@ -8,8 +8,7 @@
 # a Debian package and that any changes to any files in the folder are
 # meaningful and require a version bump. This has some false positives (e.g.
 # changing a comment) but can always ignore the check if it's really, truly, a
-# false positive (or bump the version anyway, besides mesa our packages are
-# small).
+# false positive (or bump the version anyway, our packages are small).
 
 declare -r PRESUBMIT_COMMIT
 target=${PRESUBMIT_COMMIT}~..${PRESUBMIT_COMMIT}

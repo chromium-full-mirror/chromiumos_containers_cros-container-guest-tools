@@ -48,8 +48,9 @@ RECOMMENDS = [
     "xz-utils",
 ]
 
+# Shared by trixie and newer releases (trixie, forky).
 pkg_deb(
-    name = "deb-forky",
+    name = "deb",
     architecture = "all",
     data = ":debian-data",
     depends = DEPENDS,
@@ -59,7 +60,7 @@ pkg_deb(
     package = "cros-guest-tools",
     recommends = RECOMMENDS,
     section = "misc",
-    version = "0.41",
+    version = "0.42",
     visibility = ["//cros-debs:__pkg__"],
 )
 
@@ -72,10 +73,10 @@ pkg_deb(
     homepage = "https://chromium.googlesource.com/chromiumos/containers/cros-container-guest-tools/",
     maintainer = "The ChromiumOS Authors <chromium-os-dev@chromium.org>",
     package = "cros-guest-tools",
-    recommends = RECOMMENDS + ["cros-gpu"],
+    recommends = RECOMMENDS,
     section = "misc",
     # To maintain a clean upgrade path, the version should sort before the
-    # :deb-forky versions.
-    version = "0.40",
+    # :deb versions.
+    version = "0.42~cros12",
     visibility = ["//cros-debs:__pkg__"],
 )

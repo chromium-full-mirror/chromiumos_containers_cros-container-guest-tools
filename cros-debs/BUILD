@@ -19,7 +19,6 @@ filegroup(
         "//cros-sommelier-config:deb",
         "//cros-sudo-config:deb",
         "//cros-systemd-overrides:deb",
-        "//cros-tast-tests:deb",
         "//cros-ui-config:deb",
         "//cros-vmstat-metrics:deb",
         "//cros-wayland:deb",
@@ -33,7 +32,7 @@ filegroup(
         "//cros-adapta:deb-forky",
         "//cros-apt-config:deb-bookworm",
         "//cros-garcon:deb-bookworm",
-        "//cros-guest-tools:deb-forky",
+        "//cros-guest-tools:deb",
     ],
 )
 
@@ -44,9 +43,7 @@ filegroup(
         "//cros-adapta:deb",
         "//cros-apt-config:deb-bookworm",
         "//cros-garcon:deb-bookworm",
-        "//cros-guest-tools:deb-bookworm",
-        "//cros-sftp:deb",
-        "//cros-xdg-desktop-portal:deb",
+        "//cros-guest-tools:deb",
     ],
 )
 
